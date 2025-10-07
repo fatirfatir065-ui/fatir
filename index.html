@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-Tech School Production Unit - Solusi Teknologi Anda</title>
+    <!-- Memuat Tailwind CSS CDN untuk styling yang cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Mengatur font default Inter dan menambahkan smooth scrolling */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            /* Background gelap galaksi */
+            background-color: #0b0f19; 
+            color: #e5e7eb; /* Teks terang untuk kontras */
+        }
+        
+        /* Style untuk tombol utama dengan efek RGB Glow */
+        .btn-primary {
+            transition: transform 0.2s, box-shadow 0.3s;
+            /* Base shadow yang sedikit ungu */
+            box-shadow: 0 0 5px rgba(139, 92, 246, 0.5); 
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            /* Efek RGB Glow: Gabungan Ungu dan Cyan yang Kuat */
+            box-shadow: 0 0 15px #8b5cf6, /* Cahaya Ungu */
+                        0 0 30px #06b6d4; /* Cahaya Cyan yang lebih besar */
+        }
+
+        /* Custom gradient for hero section - Deep Nebula Look */
+        .hero-bg {
+            background: linear-gradient(135deg, #1c1c3f, #0b0f19, #080a13); /* Gradient yang lebih dalam */
+            border-bottom: 3px solid #06b6d4; /* Garis bawah cyan untuk kontras */
+        }
+        
+        /* Memberikan efek bintang (starfield) di latar belakang body */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* Menggunakan gambar placeholder bintang dan mengatur ukuran untuk efek tile */
+            background-image: url('https://placehold.co/1000x1000/080a13/2d3748?font=sans&text=*.*.*');
+            background-size: 200px 200px; /* Membuat bintang terlihat seperti tile yang berulang */
+            opacity: 0.15; /* Opacity ditingkatkan agar bintang lebih terlihat */
+            pointer-events: none;
+            animation: moveStars 120s linear infinite; /* Animasi pergerakan bintang sangat lambat */
+        }
+
+        /* Keyframes untuk pergerakan bintang yang sangat lambat */
+        @keyframes moveStars {
+            from {
+                background-position: 0 0;
+            }
+            to {
+                background-position: 1000px 1000px; /* Gerakan diagonal yang halus */
+            }
+        }
+
+        /* Efek Text Glow pada Judul Utama (BARU) */
+        .text-rgb-glow {
+            text-shadow: 
+                0 0 5px #8b5cf6, /* Purple glow */
+                0 0 10px #06b6d4; /* Cyan glow yang lebih besar */
+        }
+
+        /* RGB Border Glow for Layanan Cards (Subtle Glow) */
+        .rgb-glow-card {
+            border: 2px solid #1f2937; /* Border gelap default */
+            transition: all 0.3s ease-in-out;
+        }
+
+        .rgb-glow-card:hover {
+            /* Simulasikan border gradient RGB dengan shadow */
+            box-shadow: 
+                0 0 10px rgba(139, 92, 246, 0.7), /* Purple */
+                0 0 20px rgba(6, 182, 212, 0.4);  /* Cyan */
+            transform: translateY(-4px); /* Sedikit naik untuk efek pop */
+            border-color: #8b5cf6;
+        }
+
+        /* RGB Border Glow for Portfolio Cards (Intense Glow and Scale) */
+        .rgb-glow-card-portofolio {
+            border: 1px solid #1f2937; 
+            transition: all 0.4s ease-in-out;
+            /* Base shadow untuk menonjolkan kartu */
+            box-shadow: 0 0 10px rgba(76, 29, 149, 0.3);
+        }
+
+        .rgb-glow-card-portofolio:hover {
+            /* Lebih intens dari kartu layanan */
+            box-shadow: 
+                0 0 15px rgba(139, 92, 246, 0.9), /* Strong Purple */
+                0 0 35px rgba(6, 182, 212, 0.5);  /* Strong Cyan */
+            transform: scale(1.03); /* Sedikit membesar untuk efek wow */
+            border-color: #8b5cf6;
+        }
+
+        /* Input Focus Glow */
+        input:focus, textarea:focus {
+            box-shadow: 0 0 5px #8b5cf6;
+            outline: none; /* Hilangkan outline default */
+        }
+    </style>
+    <!-- Konfigurasi Tailwind untuk menggunakan font Inter -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-dark': '#4c1d95', /* Ungu tua */
+                        'primary-light': '#8b5cf6', /* Ungu muda/neon */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-gray-100">
+
+    <!-- Navbar/Header Sederhana -->
+    <header class="bg-gray-900 shadow-xl sticky top-0 z-10 border-b border-primary-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-primary-light tracking-wider">
+                Smart-Tech Unit
+            </div>
+            <nav class="space-x-4">
+                <a href="#layanan" class="text-gray-300 hover:text-primary-light transition duration-150">Layanan</a>
+                <a href="#portofolio" class="text-gray-300 hover:text-primary-light transition duration-150">Portofolio</a>
+                <a href="#tentang" class="text-gray-300 hover:text-primary-light transition duration-150">Tentang Kami</a>
+                <a href="#kontak" class="text-white bg-primary-dark px-4 py-2 rounded-lg hover:bg-primary-light transition duration-150 shadow-lg btn-primary">Hubungi Kami</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Bagian Hero/Utama -->
+    <section class="hero-bg text-white py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-4 text-primary-light text-rgb-glow">
+                Inovasi Teknologi dari Generasi Muda
+            </h1>
+            <p class="text-xl md:text-2xl font-light mb-8 max-w-3xl mx-auto text-gray-200">
+                Unit Produksi Smart-Tech sekolah menyediakan solusi teknis profesional yang dikerjakan oleh talenta siswa terbaik, siap mendukung digitalisasi institusi dan bisnis Anda.
+            </p>
+            <a href="#kontak" class="btn-primary inline-block bg-yellow-400 text-gray-900 font-bold text-lg py-3 px-8 rounded-full shadow-lg hover:bg-yellow-300 transition duration-300">
+                Mulai Proyek Anda Sekarang!
+            </a>
+        </div>
+    </section>
+
+    <!-- Bagian Layanan Teknis yang Ditawarkan (Tetap gelap untuk kontras) -->
+    <section id="layanan" class="py-16 md:py-24 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-primary-light">Layanan Unggulan Kami</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Kartu Layanan 1: Pengembangan -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-xl rgb-glow-card">
+                    <svg class="w-10 h-10 text-yellow-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <h3 class="text-2xl font-semibold mb-2 text-white">Pengembangan Web & Aplikasi</h3>
+                    <p class="text-gray-300">Menciptakan situs web modern, *e-commerce*, dan aplikasi seluler yang cepat, aman, dan dirancang khusus untuk kebutuhan spesifik Anda.</p>
+                </div>
+
+                <!-- Kartu Layanan 2: Infrastruktur -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-xl rgb-glow-card">
+                    <svg class="w-10 h-10 text-yellow-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9h-3a8 8 0 01-8-8c0-1.88.54-3.64 1.5-5.12"></path></svg>
+                    <h3 class="text-2xl font-semibold mb-2 text-white">Perawatan & Dukungan IT</h3>
+                    <p class="text-gray-300">Memberikan dukungan teknis, pemeliharaan sistem, serta pengujian keamanan untuk memastikan infrastruktur IT Anda berjalan lancar tanpa hambatan.</p>
+                </div>
+
+                <!-- Kartu Layanan 3: Konsultasi -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-xl rgb-glow-card">
+                    <svg class="w-10 h-10 text-yellow-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9.247a1 1 0 01.768-.258l4.437 1.48a1 1 0 01.558.857v5.275m-6.44-5.275a1 1 0 00-.768-.258l4.437 1.48a1 1 0 00.558.857v5.275M9 20V4a2 2 0 012-2h2a2 2 0 012 2v16m-4 0h-2m2 0h2m-2-4h-2m2 0h2m-2-4h-2m2 0h2"></path></svg>
+                    <h3 class="text-2xl font-semibold mb-2 text-white">Konsultasi dan Pelatihan</h3>
+                    <p class="text-gray-300">Sesi konsultasi mendalam untuk strategi digital, migrasi cloud, dan pelatihan teknologi terbaru bagi tim internal Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Bagian Portofolio Proyek -->
+    <section id="portofolio" class="py-16 md:py-24 bg-gray-800 border-t border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-yellow-400">Portofolio Proyek Unggulan</h2>
+            <p class="text-center text-gray-400 mb-10 max-w-3xl mx-auto">
+                Lihat beberapa karya terbaik yang telah kami selesaikan, menunjukkan kemampuan inovasi dan kualitas teknis tim Smart-Tech.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Portofolio Card 1 -->
+                <div class="bg-gray-900 p-6 rounded-xl shadow-2xl rgb-glow-card-portofolio group">
+                    <img src="https://placehold.co/600x400/1e293b/a5b4fc?text=Sistem+Akademik" alt="Sistem Informasi Akademik Sekolah" class="w-full h-40 object-cover rounded-lg mb-4 opacity-75 group-hover:opacity-100 transition duration-300">
+                    <h3 class="text-xl font-bold mb-1 text-primary-light group-hover:text-yellow-400 transition duration-300">Sistem Informasi Akademik (SIA)</h3>
+                    <p class="text-sm text-gray-400 mb-3">#WebDev #Database #UXDesign</p>
+                    <p class="text-gray-300 text-sm">Pengembangan sistem manajemen nilai, absensi, dan jadwal terintegrasi untuk efisiensi administrasi sekolah.</p>
+                    <a href="#" class="mt-4 text-sm font-semibold inline-flex items-center text-yellow-400 hover:text-primary-light transition duration-150">
+                        Lihat Detail &rarr;
+                    </a>
+                </div>
+
+                <!-- Portofolio Card 2 -->
+                <div class="bg-gray-900 p-6 rounded-xl shadow-2xl rgb-glow-card-portofolio group">
+                    <img src="https://placehold.co/600x400/1e293b/a5b4fc?text=App+Inventori" alt="Aplikasi Inventori Lab" class="w-full h-40 object-cover rounded-lg mb-4 opacity-75 group-hover:opacity-100 transition duration-300">
+                    <h3 class="text-xl font-bold mb-1 text-primary-light group-hover:text-yellow-400 transition duration-300">Aplikasi Mobile Inventori Lab</h3>
+                    <p class="text-sm text-gray-400 mb-3">#MobileDev #IoTIntegration #Realtime</p>
+                    <p class="text-gray-300 text-sm">Aplikasi berbasis Android untuk pelacakan aset lab real-time menggunakan *barcode* dan sensor.</p>
+                    <a href="#" class="mt-4 text-sm font-semibold inline-flex items-center text-yellow-400 hover:text-primary-light transition duration-150">
+                        Lihat Detail &rarr;
+                    </a>
+                </div>
+
+                <!-- Portofolio Card 3 -->
+                <div class="bg-gray-900 p-6 rounded-xl shadow-2xl rgb-glow-card-portofolio group">
+                    <img src="https://placehold.co/600x400/1e293b/a5b4fc?text=Jaringan+Aman" alt="Peningkatan Keamanan Jaringan" class="w-full h-40 object-cover rounded-lg mb-4 opacity-75 group-hover:opacity-100 transition duration-300">
+                    <h3 class="text-xl font-bold mb-1 text-primary-light group-hover:text-yellow-400 transition duration-300">Peningkatan Keamanan Jaringan</h3>
+                    <p class="text-sm text-gray-400 mb-3">#CyberSecurity #NetworkAudit #Firewall</p>
+                    <p class="text-gray-300 text-sm">Audit dan implementasi solusi keamanan jaringan tingkat lanjut untuk melindungi data sensitif institusi.</p>
+                    <a href="#" class="mt-4 text-sm font-semibold inline-flex items-center text-yellow-400 hover:text-primary-light transition duration-150">
+                        Lihat Detail &rarr;
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Tentang Kami (Keunggulan) -->
+    <section id="tentang" class="py-16 md:py-24 bg-primary-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12">Mengapa Memilih Unit Smart-Tech?</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-4">
+                    <div class="bg-primary-light text-white w-16 h-16 rounded-full inline-flex items-center justify-center mx-auto mb-4 shadow-xl">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Inovasi Terdepan</h3>
+                    <p class="text-gray-300">Kami membawa perspektif baru dan solusi paling mutakhir dari lingkungan akademis.</p>
+                </div>
+                <div class="p-4">
+                    <div class="bg-primary-light text-white w-16 h-16 rounded-full inline-flex items-center justify-center mx-auto mb-4 shadow-xl">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2h-1v-4h1zM4 6v12h16V6H4z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Kualitas Terjamin</h3>
+                    <p class="text-gray-300">Setiap proyek diawasi oleh guru pembimbing berpengalaman, menjamin standar kualitas profesional.</p>
+                </div>
+                <div class="p-4">
+                    <div class="bg-primary-light text-white w-16 h-16 rounded-full inline-flex items-center justify-center mx-auto mb-4 shadow-xl">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m0 0l2 2m-2-2V9a2 2 0 012-2h4l2 2m0 0l-2 2"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Biaya Efektif</h3>
+                    <p class="text-gray-300">Dapatkan solusi terbaik dengan anggaran yang lebih terjangkau, sambil mendukung pendidikan siswa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Kontak Resmi (Formulir) -->
+    <section id="kontak" class="py-16 md:py-24 bg-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-6 text-primary-light">Hubungi Kami Secara Resmi</h2>
+            <p class="text-center text-gray-400 mb-10">Kami siap mendiskusikan kebutuhan proyek Anda. Isi formulir di bawah ini dan tim kami akan merespons secepatnya.</p>
+            
+            <div class="bg-gray-900 p-8 md:p-10 rounded-xl shadow-2xl border border-primary-dark">
+                <form id="contactForm">
+                    <div class="mb-6">
+                        <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Nama Lengkap / Institusi</label>
+                        <input type="text" id="name" name="name" required
+                               class="w-full px-4 py-3 border border-gray-700 bg-gray-700 text-white rounded-lg focus:ring-primary-light focus:border-primary-light transition duration-150"
+                               placeholder="Masukkan nama Anda atau Institusi">
+                    </div>
+                    <div class="mb-6">
+                        <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Resmi</label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full px-4 py-3 border border-gray-700 bg-gray-700 text-white rounded-lg focus:ring-primary-light focus:border-primary-light transition duration-150"
+                               placeholder="contoh@email.com">
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Detail Proyek / Pesan Anda</label>
+                        <textarea id="message" name="message" rows="5" required
+                                  class="w-full px-4 py-3 border border-gray-700 bg-gray-700 text-white rounded-lg focus:ring-primary-light focus:border-primary-light transition duration-150"
+                                  placeholder="Jelaskan kebutuhan teknis yang Anda perlukan secara singkat..."></textarea>
+                    </div>
+                    
+                    <button type="submit" id="submitButton" 
+                            class="btn-primary w-full bg-primary-light text-white font-bold text-lg py-3 rounded-lg shadow-md hover:bg-primary-dark transition duration-300">
+                        Kirim Permintaan
+                    </button>
+                </form>
+
+                <!-- Area Pesan Feedback (Modal Sederhana) -->
+                <div id="feedbackMessage" class="mt-6 p-4 rounded-lg bg-green-900 text-green-300 border border-green-700 hidden" role="alert">
+                    Pesan Anda telah berhasil terkirim! Tim Smart-Tech akan segera menghubungi Anda melalui email. Terima kasih.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-white py-8 border-t border-primary-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-lg font-semibold mb-2 text-primary-light">Unit Produksi Smart-Tech Sekolah</p>
+            <p class="text-sm text-gray-500">&copy; 2024. Hak Cipta Dilindungi. <br> Platform resmi untuk layanan teknis dan kolaborasi.</p>
+            <div class="mt-4 space-x-4 text-sm">
+                <a href="#layanan" class="hover:text-primary-light text-gray-400">Layanan</a>
+                <span>|</span>
+                <a href="#portofolio" class="hover:text-primary-light text-gray-400">Portofolio</a>
+                <span>|</span>
+                <a href="#kontak" class="hover:text-primary-light text-gray-400">Kontak</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk Menangani Formulir Kontak -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contactForm');
+            const feedbackMessage = document.getElementById('feedbackMessage');
+            const submitButton = document.getElementById('submitButton');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault(); // Mencegah pengiriman formulir standar
+
+                // Menonaktifkan tombol dan menampilkan pesan loading
+                submitButton.textContent = 'Mengirim...';
+                submitButton.disabled = true;
+                submitButton.classList.remove('bg-primary-light');
+                submitButton.classList.add('bg-gray-500');
+
+                // Simulasi pengiriman data ke server (Ganti dengan logika API nyata jika ada)
+                setTimeout(() => {
+                    // Reset formulir setelah simulasi sukses
+                    form.reset();
+                    
+                    // Sembunyikan formulir dan tampilkan pesan sukses
+                    form.style.display = 'none';
+                    feedbackMessage.style.display = 'block';
+
+                    // Kembalikan tombol ke keadaan semula (ini tidak akan terlihat karena form disembunyikan,
+                    // tapi praktik yang baik jika form tidak disembunyikan)
+                    submitButton.textContent = 'Kirim Permintaan';
+                    submitButton.disabled = false;
+                    submitButton.classList.remove('bg-gray-500');
+                    submitButton.classList.add('bg-primary-light');
+
+                }, 1500); // Penundaan 1.5 detik untuk simulasi
+            });
+        });
+    </script>
+</body>
+</html>
